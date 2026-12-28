@@ -1069,8 +1069,11 @@ extern bool no_section3_escape; /* True if the undocumented option --unsafe-no-m
 
 /* For setjmp/longjmp (instead of calling exit(2)). Linkage in main.c */
 extern jmp_buf flex_main_jmp_buf;
+/* c4: the exit code plus one, kept for flex_main: C4IX's setjmp may be a
+   whole condition only (its setjmp.h), not the value of an assignment.  */
+extern int flex_exit_code;
 
-#define FLEX_EXIT(status) longjmp(flex_main_jmp_buf,(status)+1)
+#define FLEX_EXIT(status) (flex_exit_code = (status)+1, longjmp(flex_main_jmp_buf,1))
 
 /* Removes all \n and \r chars from tail of str. returns str. */
 extern char *chomp (char *str);

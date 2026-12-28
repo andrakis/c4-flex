@@ -104,6 +104,7 @@ int     end_of_buffer_state;
 char  **input_files;
 int     num_input_files;
 jmp_buf flex_main_jmp_buf;
+int flex_exit_code;
 bool   *rule_has_nl, *ccl_has_nl;
 int     nlch = '\n';
 
@@ -146,7 +147,10 @@ int flex_main (int argc, char *argv[])
 	 * specify a value of 0 to longjmp. FLEX_EXIT(n) should be used instead of
 	 * exit(n);
 	 */
-	exit_status = setjmp (flex_main_jmp_buf);
+	/* c4: setjmp as the whole condition (C4IX's setjmp.h), the code from FLEX_EXIT */
+	exit_status = 0;
+	if (setjmp (flex_main_jmp_buf))
+		exit_status = flex_exit_code;
 	if (exit_status){
         if (stdout && !_stdout_closed && !ferror(stdout)){
             fflush(stdout);
