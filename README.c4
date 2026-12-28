@@ -1,0 +1,24 @@
+flex for C4IX
+=============
+
+This is flex 2.6.4 as released (the `upstream` branch: the release
+tarball, generated files and all) with C4's work on the `c4` branch. It is
+built inside C4IX, the Unix-like system of C4 (github.com/andrakis/c4), by
+its own configure and make, as C4IX's `flex` package.
+
+  c4/build.sh    what C4IX runs, from the tree's top, under ash:
+                 c4configure (configure with ash, Busybox's tools, c99),
+                 make (pdpmake), make install DESTDIR=STAGE
+  c4/mtimes      the release tarball's file times (MTIME BLOB PATH): git
+                 keeps none, and without the release's order make would
+                 remake configure, the manuals and the scanner
+
+C4's tree does the rest (helios ~/gate/plans/plan-buildtools.md, T2):
+src/c4pc/buildtools/built.sh puts this tree on a disk with c4/mtimes'
+times, and GNU m4's staged tree (flex runs m4), runs c4/build.sh in a
+32-bit C4IX and brings the staged tree out; pkgs/flex.txt makes it a
+package; test-c4ix-flex holds what C4IX's flex writes to the host's flex
+2.6.4, byte for byte.
+
+flex is free software under the terms in COPYING (Berkeley's, a
+two-clause licence). This fork is its source as C4 builds it.
